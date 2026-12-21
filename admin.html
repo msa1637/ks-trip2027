@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>신청자 확인 · 2027 TRAVEL CLUB</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" rel="stylesheet">
+<style>
+:root{--bg:#07090f;--card:#0f131d;--line:#1f2533;--txt:#eef1f6;--sub:#8b93a7;--gold:#e7c27d;--ok:#5fd3a2;--hold:#f2b94b;--no:#7a8296}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;word-break:keep-all;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:26px;font-weight:900;letter-spacing:-.03em}
+h1 small{display:block;font-size:12px;letter-spacing:.28em;color:var(--gold);margin-bottom:6px}
+.lock{max-width:360px;margin:18vh auto 0;text-align:center}
+.lock input{width:100%;margin:22px 0 12px;font:inherit;font-size:22px;letter-spacing:.4em;text-align:center;padding:16px;border-radius:14px;border:1px solid #273044;background:#0b0f18;color:#fff;outline:none}
+.lock input:focus{border-color:var(--gold)}
+button,.b{font:inherit;font-weight:800;border:0;border-radius:12px;padding:14px 20px;cursor:pointer;background:linear-gradient(100deg,#fff0cf,var(--gold));color:#1a1206}
+.ghost{background:#141a27;color:#cfd4de;border:1px solid #273044;font-weight:700}
+.msg{color:#ff7a7a;min-height:22px;font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{font-size:26px;font-weight:900;display:block}
+.kpi span{font-size:12.5px;color:var(--sub)}
+.kpi.sel b{color:var(--ok)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{padding:9px 14px;border-radius:99px;border:1px solid #273044;background:#0b0f18;color:#cfd4de;font-weight:700;font-size:14px;cursor:pointer}
+.tab.on{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+.list{display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card.선정{border-color:rgba(95,211,162,.55);box-shadow:0 0 0 1px rgba(95,211,162,.2) inset}
+.head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.who b{font-size:19px;font-weight:800}
+.who span{color:var(--sub);font-size:14px;margin-left:6px}
+.meta{color:var(--sub);font-size:13px;margin-top:4px}
+.meta a{color:var(--gold);text-decoration:none}
+.reason{margin:14px 0;padding:14px 16px;background:#0b0f18;border-radius:12px;border-left:3px solid var(--gold);white-space:pre-wrap;font-size:15px;color:#dde1ea}
+.act{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.st{padding:8px 12px;border-radius:10px;border:1px solid #273044;background:#0b0f18;color:#cfd4de;font-weight:700;font-size:13.5px;cursor:pointer}
+.st.on[data-s="선정"]{background:var(--ok);color:#06130d;border-color:var(--ok)}
+.st.on[data-s="보류"]{background:var(--hold);color:#1a1206;border-color:var(--hold)}
+.st.on[data-s="미선정"]{background:var(--no);color:#0b0f18;border-color:var(--no)}
+.st.on[data-s="검토 중"]{background:#2a3247;color:#fff}
+.memo{flex:1;min-width:180px;font:inherit;font-size:14px;padding:9px 12px;border-radius:10px;border:1px solid #273044;background:#0b0f18;color:#fff}
+.pill{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:#1a2133;color:#cfd4de}
+.empty{text-align:center;color:var(--sub);padding:60px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#000;padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;transition:.2s}
+.toast.on{opacity:1}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="lock" class="lock">
+    <h1><small>ADMIN</small>신청자 확인</h1>
+    <input id="pin" type="password" inputmode="numeric" maxlength="12" placeholder="••••••" autocomplete="off">
+    <div class="msg" id="lmsg"></div>
+    <button id="enter" style="width:100%">들어가기</button>
+  </div>
+
+  <div id="app" style="display:none">
+    <div class="top">
+      <h1><small>2027 TRAVEL CLUB · ADMIN</small>신청자 확인</h1>
+      <div style="display:flex;gap:8px"><button class="ghost" id="reload">새로고침</button><button class="ghost" id="csv">엑셀(CSV) 받기</button></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b id="k0">0</b><span>전체 신청</span></div>
+      <div class="kpi sel"><b id="k1">0 / 7</b><span>선정 (대표 제외 7자리)</span></div>
+      <div class="kpi"><b id="k2">0</b><span>보류</span></div>
+      <div class="kpi"><b id="k3">0</b><span>검토 중</span></div>
+    </div>
+    <div class="bar" id="tabs"></div>
+    <div class="list" id="list"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const SB="https://ahsefauesvqodnwlxijj.supabase.co", KEY="sb_publishable_j12KlBDG3mLe_tPKgoSDKw_1I-jXDMH";
+const $=id=>document.getElementById(id); let PIN="", ROWS=[], FILTER="전체";
+const rpc=(fn,body)=>fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const toast=t=>{$("toast").textContent=t;$("toast").classList.add("on");setTimeout(()=>$("toast").classList.remove("on"),1400)};
+async function load(){
+  const r=await rpc("ks_trip2027_list",{p_pin:PIN});
+  if(!r.ok)throw 0;
+  ROWS=await r.json(); render();
+}
+function render(){
+  const c=s=>ROWS.filter(x=>x.status===s).length;
+  $("k0").textContent=ROWS.length; $("k1").textContent=c("선정")+" / 7"; $("k2").textContent=c("보류"); $("k3").textContent=c("검토 중");
+  $("tabs").innerHTML=["전체","검토 중","선정","보류","미선정"].map(t=>`<span class="tab ${t===FILTER?"on":""}" data-t="${t}">${t} ${t==="전체"?ROWS.length:c(t)}</span>`).join("");
+  const rows=FILTER==="전체"?ROWS:ROWS.filter(x=>x.status===FILTER);
+  $("list").innerHTML=rows.length?rows.map(x=>`
+    <div class="card ${x.status}">
+      <div class="head">
+        <div><div class="who"><b>${esc(x.name)}</b><span>${esc(x.org)} · ${esc(x.title)}</span></div>
+        <div class="meta"><a href="tel:${esc(x.phone)}">${esc(x.phone)}</a> · ${esc(x.period)} · ${new Date(x.created_at).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})} 신청</div></div>
+        <span class="pill">${esc(x.status)}</span>
+      </div>
+      <div class="reason">${esc(x.reason)}</div>
+      <div class="act">${["선정","보류","미선정","검토 중"].map(s=>`<span class="st ${x.status===s?"on":""}" data-s="${s}" data-id="${x.id}">${s}</span>`).join("")}
+        <input class="memo" data-id="${x.id}" placeholder="메모 (나만 보임)" value="${esc(x.memo)}"></div>
+    </div>`).join(""):`<div class="empty">아직 신청이 없습니다</div>`;
+}
+async function save(id,status,memo){
+  const r=await rpc("ks_trip2027_set",{p_pin:PIN,p_id:id,p_status:status,p_memo:memo??""});
+  if(!r.ok){toast("저장 실패");return}
+  const x=ROWS.find(y=>y.id===id); x.status=status; x.memo=memo; render(); toast("저장됨");
+}
+$("enter").onclick=async()=>{PIN=$("pin").value.trim();$("lmsg").textContent="";
+  try{await load();sessionStorage.setItem("ksadm",PIN);$("lock").style.display="none";$("app").style.display="block"}catch(e){$("lmsg").textContent="비밀번호가 맞지 않습니다"}};
+$("pin").onkeydown=e=>e.key==="Enter"&&$("enter").click();
+$("reload").onclick=()=>load().then(()=>toast("최신으로 불러옴"));
+$("tabs").onclick=e=>{const t=e.target.dataset.t;if(t){FILTER=t;render()}};
+$("list").onclick=e=>{const s=e.target.dataset.s;if(s){const x=ROWS.find(y=>y.id===e.target.dataset.id);save(x.id,s,x.memo)}};
+$("list").addEventListener("change",e=>{if(e.target.classList.contains("memo")){const x=ROWS.find(y=>y.id===e.target.dataset.id);save(x.id,x.status,e.target.value)}});
+$("csv").onclick=()=>{const h=["신청일시","이름","소속","직책","연락처","출발 시기","상태","메모","신청 사유"];
+  const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  const t="\ufeff"+[h.map(q).join(","),...ROWS.map(x=>[new Date(x.created_at).toLocaleString("ko-KR"),x.name,x.org,x.title,x.phone,x.period,x.status,x.memo,x.reason].map(q).join(","))].join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="2027여행계모임_신청자.csv";a.click()};
+const saved=sessionStorage.getItem("ksadm"); if(saved){$("pin").value=saved;$("enter").click()}
+</script>
+</body>
+</html>
