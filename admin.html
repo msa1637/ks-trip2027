@@ -112,7 +112,7 @@ async function save(id,status,memo){
 $("pin").oninput=()=>{$("lmsg").textContent=""};
 $("enter").onclick=async()=>{PIN=$("pin").value.replace(/\D/g,"");$("lmsg").textContent="";
   try{await load();sessionStorage.setItem("ksadm",PIN);$("lock").style.display="none";$("app").style.display="block"}catch(e){sessionStorage.removeItem("ksadm");$("pin").value="";$("pin").focus();$("lmsg").textContent="비밀번호가 맞지 않습니다"}};
-$("pin").onkeydown=e=>e.key==="Enter"&&$("enter").click();
+$("pin").addEventListener("keydown",e=>{if(e.key==="Enter")$("enter").click()});
 $("reload").onclick=()=>load().then(()=>toast("최신으로 불러옴"));
 $("tabs").onclick=e=>{const t=e.target.dataset.t;if(t){FILTER=t;render()}};
 $("list").onclick=e=>{const s=e.target.dataset.s;if(s){const x=ROWS.find(y=>y.id===e.target.dataset.id);save(x.id,s,x.memo)}};
