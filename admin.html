@@ -14,7 +14,7 @@ body{background:var(--bg);color:var(--txt);font-family:"Pretendard Variable",Pre
 h1{font-size:26px;font-weight:900;letter-spacing:-.03em}
 h1 small{display:block;font-size:12px;letter-spacing:.28em;color:var(--gold);margin-bottom:6px}
 .lock{max-width:360px;margin:18vh auto 0;text-align:center}
-.lock input{width:100%;margin:22px 0 12px;font:inherit;font-size:22px;letter-spacing:.4em;text-align:center;padding:16px;border-radius:14px;border:1px solid #273044;background:#0b0f18;color:#fff;outline:none}
+.lock input{width:100%;margin:22px 0 12px;font:inherit;font-size:22px;letter-spacing:.2em;text-align:center;padding:16px;border-radius:14px;border:1px solid #273044;background:#0b0f18;color:#fff;outline:none}
 .lock input:focus{border-color:var(--gold)}
 button,.b{font:inherit;font-weight:800;border:0;border-radius:12px;padding:14px 20px;cursor:pointer;background:linear-gradient(100deg,#fff0cf,var(--gold));color:#1a1206}
 .ghost{background:#141a27;color:#cfd4de;border:1px solid #273044;font-weight:700}
@@ -55,7 +55,7 @@ button,.b{font:inherit;font-weight:800;border:0;border-radius:12px;padding:14px 
 <div class="wrap">
   <div id="lock" class="lock">
     <h1><small>ADMIN</small>신청자 확인</h1>
-    <input id="pin" type="password" inputmode="numeric" maxlength="12" placeholder="••••••" autocomplete="off">
+    <input id="pin" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="12" placeholder="비밀번호 숫자" autocomplete="off" style="-webkit-text-security:disc">
     <div class="msg" id="lmsg"></div>
     <button id="enter" style="width:100%">들어가기</button>
   </div>
@@ -109,8 +109,9 @@ async function save(id,status,memo){
   if(!r.ok){toast("저장 실패");return}
   const x=ROWS.find(y=>y.id===id); x.status=status; x.memo=memo; render(); toast("저장됨");
 }
-$("enter").onclick=async()=>{PIN=$("pin").value.trim();$("lmsg").textContent="";
-  try{await load();sessionStorage.setItem("ksadm",PIN);$("lock").style.display="none";$("app").style.display="block"}catch(e){$("lmsg").textContent="비밀번호가 맞지 않습니다"}};
+$("pin").oninput=()=>{$("lmsg").textContent=""};
+$("enter").onclick=async()=>{PIN=$("pin").value.replace(/\D/g,"");$("lmsg").textContent="";
+  try{await load();sessionStorage.setItem("ksadm",PIN);$("lock").style.display="none";$("app").style.display="block"}catch(e){sessionStorage.removeItem("ksadm");$("pin").value="";$("pin").focus();$("lmsg").textContent="비밀번호가 맞지 않습니다"}};
 $("pin").onkeydown=e=>e.key==="Enter"&&$("enter").click();
 $("reload").onclick=()=>load().then(()=>toast("최신으로 불러옴"));
 $("tabs").onclick=e=>{const t=e.target.dataset.t;if(t){FILTER=t;render()}};
