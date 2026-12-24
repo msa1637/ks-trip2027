@@ -16,6 +16,12 @@ h1 small{display:block;font-size:12px;letter-spacing:.28em;color:var(--gold);mar
 .lock{max-width:360px;margin:18vh auto 0;text-align:center}
 .lock input{width:100%;margin:22px 0 12px;font:inherit;font-size:22px;letter-spacing:.2em;text-align:center;padding:16px;border-radius:14px;border:1px solid #273044;background:#0b0f18;color:#fff;outline:none}
 .lock input:focus{border-color:var(--gold)}
+.dots{margin:22px 0 12px;font-size:26px;letter-spacing:.35em;padding:16px;border-radius:14px;border:1px solid #273044;background:#0b0f18;color:#fff;min-height:64px;display:flex;align-items:center;justify-content:center}
+.dots.empty{font-size:15px;letter-spacing:0;color:#6b7488}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.pad .k{font:inherit;font-size:22px;font-weight:700;padding:14px 0;border-radius:12px;border:1px solid #273044;background:#121826;color:#fff;cursor:pointer}
+.pad .k.sm{font-size:14px;color:#9aa3b5}
+.pad .k:active{background:#1d2740}
 button,.b{font:inherit;font-weight:800;border:0;border-radius:12px;padding:14px 20px;cursor:pointer;background:linear-gradient(100deg,#fff0cf,var(--gold));color:#1a1206}
 .ghost{background:#141a27;color:#cfd4de;border:1px solid #273044;font-weight:700}
 .msg{color:#ff7a7a;min-height:22px;font-size:14px}
@@ -55,7 +61,8 @@ button,.b{font:inherit;font-weight:800;border:0;border-radius:12px;padding:14px 
 <div class="wrap">
   <div id="lock" class="lock">
     <h1><small>ADMIN</small>신청자 확인</h1>
-    <input id="pin" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="12" placeholder="비밀번호 숫자" autocomplete="off" style="-webkit-text-security:disc">
+    <div id="dots" class="dots">비밀번호 숫자</div>
+    <div class="pad"><button type="button" class="k" data-k="1">1</button><button type="button" class="k" data-k="2">2</button><button type="button" class="k" data-k="3">3</button><button type="button" class="k" data-k="4">4</button><button type="button" class="k" data-k="5">5</button><button type="button" class="k" data-k="6">6</button><button type="button" class="k" data-k="7">7</button><button type="button" class="k" data-k="8">8</button><button type="button" class="k" data-k="9">9</button><button type="button" class="k sm" data-k="C">지움</button><button type="button" class="k" data-k="0">0</button><button type="button" class="k sm" data-k="B">←</button></div>
     <div class="msg" id="lmsg"></div>
     <button id="enter" style="width:100%">들어가기</button>
   </div>
@@ -84,7 +91,7 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const toast=t=>{$("toast").textContent=t;$("toast").classList.add("on");setTimeout(()=>$("toast").classList.remove("on"),1400)};
 async function load(){
   const r=await rpc("ks_trip2027_list",{p_pin:PIN});
-  if(!r.ok)throw 0;
+  if(!r.ok)throw (r.status>=400&&r.status<500?0:1);
   ROWS=await r.json(); render();
 }
 function render(){
@@ -109,10 +116,16 @@ async function save(id,status,memo){
   if(!r.ok){toast("저장 실패");return}
   const x=ROWS.find(y=>y.id===id); x.status=status; x.memo=memo; render(); toast("저장됨");
 }
-$("pin").oninput=()=>{$("lmsg").textContent=""};
-$("enter").onclick=async()=>{PIN=$("pin").value.replace(/\D/g,"");$("lmsg").textContent="";
-  try{await load();sessionStorage.setItem("ksadm",PIN);$("lock").style.display="none";$("app").style.display="block"}catch(e){sessionStorage.removeItem("ksadm");$("pin").value="";$("pin").focus();$("lmsg").textContent="비밀번호가 맞지 않습니다"}};
-$("pin").addEventListener("keydown",e=>{if(e.key==="Enter")$("enter").click()});
+let PINBUF="";
+function showPin(){const d=$("dots");d.textContent=PINBUF?"●".repeat(PINBUF.length):"비밀번호 숫자";d.className="dots"+(PINBUF?"":" empty")}
+function keyIn(k){$("lmsg").textContent="";if(k==="C")PINBUF="";else if(k==="B")PINBUF=PINBUF.slice(0,-1);else if(/^[0-9]$/.test(k)&&PINBUF.length<12)PINBUF+=k;showPin()}
+document.querySelectorAll(".pad .k").forEach(b=>b.onclick=()=>keyIn(b.dataset.k));
+document.addEventListener("keydown",e=>{if($("lock").style.display==="none")return;
+  const m=/^(?:Digit|Numpad)([0-9])$/.exec(e.code||"");
+  if(m){keyIn(m[1]);e.preventDefault()}else if(e.key==="Backspace"){keyIn("B");e.preventDefault()}else if(e.key==="Enter"){$("enter").click();e.preventDefault()}});
+showPin();
+$("enter").onclick=async()=>{PIN=PINBUF;$("lmsg").textContent="";if(!PIN){$("lmsg").textContent="숫자를 눌러주세요";return}
+  try{await load();sessionStorage.setItem("ksadm",PIN);$("lock").style.display="none";$("app").style.display="block"}catch(e){sessionStorage.removeItem("ksadm");PINBUF="";showPin();$("lmsg").textContent=(e===0?"비밀번호가 맞지 않습니다":"인터넷 연결을 확인하고 다시 눌러주세요")}};
 $("reload").onclick=()=>load().then(()=>toast("최신으로 불러옴"));
 $("tabs").onclick=e=>{const t=e.target.dataset.t;if(t){FILTER=t;render()}};
 $("list").onclick=e=>{const s=e.target.dataset.s;if(s){const x=ROWS.find(y=>y.id===e.target.dataset.id);save(x.id,s,x.memo)}};
@@ -121,7 +134,7 @@ $("csv").onclick=()=>{const h=["신청일시","이름","소속","직책","연락
   const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
   const t="\ufeff"+[h.map(q).join(","),...ROWS.map(x=>[new Date(x.created_at).toLocaleString("ko-KR"),x.name,x.org,x.title,x.phone,x.period,x.status,x.memo,x.reason].map(q).join(","))].join("\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="2027여행계모임_신청자.csv";a.click()};
-const saved=sessionStorage.getItem("ksadm"); if(saved){$("pin").value=saved;$("enter").click()}
+const saved=sessionStorage.getItem("ksadm"); if(saved){PINBUF=saved;showPin();$("enter").click()}
 </script>
 </body>
 </html>
