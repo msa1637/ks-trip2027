@@ -82,7 +82,7 @@ footer{padding:40px 0 70px;text-align:center;color:var(--sub);font-size:12.5px;b
   <div class="txt">
     <div class="label">2027 · 두 번째 여행계모임</div>
     <h1>김민석 대표와<br>여행계모임</h1>
-    <p>같이 떠날 사람을 찾습니다<br>12월 24일(목)까지 신청</p>
+    <p>같이 떠날 사람을 찾습니다<br>1월 4일(월)까지 신청</p>
   </div>
   <div class="cap">LOS ANGELES, 2025</div>
 </header>
@@ -124,14 +124,14 @@ footer{padding:40px 0 70px;text-align:center;color:var(--sub);font-size:12.5px;b
     <dl class="facts">
       <div class="fact"><dt>정원</dt><dd>8명<small>김민석 대표 포함</small></dd></div>
       <div class="fact"><dt>대상</dt><dd>KS그룹 전 직원 누구나<small>2025년 미국 여행 다녀온 멤버도 신청할 수 있습니다</small></dd></div>
-      <div class="fact"><dt>신청 마감</dt><dd>12월 24일(목)까지</dd></div>
+      <div class="fact"><dt>신청 마감</dt><dd>1월 4일(월)까지</dd></div>
       <div class="fact"><dt>적금</dt><dd>매달 100만 원<small>모임통장에 다 같이 저금합니다</small></dd></div>
       <div class="fact"><dt>출발</dt><dd>2027년 9월 추석 또는 10월 연휴</dd></div>
       <div class="fact"><dt>여행지</dt><dd>아직 정하지 않았습니다<small>함께 가는 분들의 이야기를 듣고 회의로 정합니다</small></dd></div>
       <div class="fact"><dt>준비</dt><dd>대표가 먼저 선결제<small>연휴라 항공과 숙소가 빨리 마감돼서 대표가 미리 결제해두고 준비합니다</small></dd></div>
     </dl>
     <ol class="steps" style="margin-top:40px">
-      <li><b>신청 · 12월 24일(목)까지</b><span>아래에 함께 가고 싶은 이유를 솔직하게 적어주세요</span></li>
+      <li><b>신청 · 1월 4일(월)까지</b><span>아래에 함께 가고 싶은 이유를 솔직하게 적어주세요</span></li>
       <li><b>대표 확인</b><span>정원이 8명이라 신청 사유를 직접 읽고 함께할 분을 정합니다 결과는 개별로 연락드립니다</span></li>
       <li><b>여행지 회의</b><span>선정된 분들의 이야기에 맞춰 어디로 갈지 같이 정합니다</span></li>
       <li><b>적금과 출발</b><span>매달 100만 원씩 모임통장에 함께 모으고 연휴에 떠납니다</span></li>
@@ -190,7 +190,7 @@ const SB="https://ahsefauesvqodnwlxijj.supabase.co", KEY="sb_publishable_j12KlBD
 const f=document.getElementById("f"), err=document.getElementById("err"), go=document.getElementById("go"), cnt=document.getElementById("cnt");
 f.reason.addEventListener("input",()=>{const n=f.reason.value.trim().length;cnt.textContent=n+"자 · 30자 이상";cnt.classList.toggle("ok",n>=30)});
 f.phone.addEventListener("input",()=>{let d=f.phone.value.replace(/\D/g,"").slice(0,11);f.phone.value=d.length>7?d.replace(/(\d{3})(\d{3,4})(\d{4})/,"$1-$2-$3"):d.length>3?d.slice(0,3)+"-"+d.slice(3):d});
-const CLOSED=new Date()>new Date("2026-12-25T00:00:00+09:00");
+const CLOSED=new Date()>new Date("2027-01-05T00:00:00+09:00");
 if(CLOSED){f.style.display="none";document.getElementById("closed").style.display="block";document.querySelectorAll(".cta").forEach(a=>a.textContent="신청 마감")}
 else if(localStorage.getItem("ks_trip2027_sent")){f.style.display="none";document.getElementById("done").style.display="block"}
 f.addEventListener("submit",async e=>{
