@@ -82,6 +82,17 @@ nav span{display:block;font-size:22px;line-height:1.2}
 #toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;white-space:nowrap}
 #toast.on{opacity:1}
 footer{font-size:12.5px;color:var(--muted);padding:22px 0}
+.row.ph{grid-template-columns:86px 1fr 78px;grid-template-rows:auto 1fr}
+.ph .th{grid-row:1/3;width:86px;height:100%;min-height:112px;background:var(--cream);overflow:hidden;position:relative}
+.ph .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph.shut .th img{opacity:.45}
+.ph .main{grid-row:1/3;padding-left:12px}.ph .st{margin-top:12px}.ph .ht{width:78px;min-height:48px}
+.pv,.gs{display:block;font-size:12.5px;line-height:1.45;margin-top:3px}.gs{color:var(--muted)}
+figure{margin:0}figure img{display:block;width:100%;height:190px;object-fit:cover;border-radius:12px}
+figcaption{font-size:12px;color:var(--muted);margin-top:6px}figcaption a{color:inherit}
+.mn{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.mn h4{margin:0 0 4px;font-size:15px;font-weight:900}
+.mn div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}
+.mn small{display:block;font-size:12px;color:var(--muted)}.mn b{white-space:nowrap}
+.mn p{margin:6px 0 0;font-size:12.5px;color:var(--muted)}.mn .old{color:var(--q);font-weight:700}
 </style>
 </head>
 <body>
@@ -92,7 +103,7 @@ footer{font-size:12.5px;color:var(--muted);padding:22px 0}
 </div></header>
 <div class="days"><div class="wrap seg" id="seg"></div></div>
 <main class="wrap" id="main"></main>
-<footer class="wrap">거리는 숙소 기준이에요. 연말연시라 영업시간이 갑자기 바뀔 수 있으니 “확인 필요”는 출발 전에 지도에서 전화번호를 눌러 확인하세요.</footer>
+<footer class="wrap">거리는 숙소 기준이에요. 연말연시라 영업시간이 갑자기 바뀔 수 있으니 “확인 필요”는 출발 전에 지도에서 전화번호를 눌러 확인하세요. 메뉴와 가격은 가게 안내와 예약·맛집 사이트에서 찾은 값이라 현장과 다를 수 있고, 별점은 1월 1일 구글지도 기준이에요.</footer>
 <nav aria-label="메뉴"><div class="wrap" id="nav"></div></nav>
 <div id="toast" role="status"></div>
 <script>
@@ -100,27 +111,27 @@ const DAYS=[["1/1","금"],["1/2","토"],["1/3","일"]];
 const ST={o:"영업",x:"휴무",q:"확인 필요"};
 // id, 이름, 검색어, 분류, 거리, 가격, 특징, [1/1,1/2,1/3] "상태|시간", 도보여부, 대상(k=아이, c=어른 고급)
 const EAT=[
-["e32","모토무라 규카츠 난바점","牛かつもと村 難波店","규카츠","택시 8분","","겉만 튀긴 소고기를 돌판에 구워 먹는 집",["o|11~22시","q|","q|"],0,"k"],
-["e33","모토무라 규카츠 도톤보리점","牛かつもと村 道頓堀店","규카츠","택시 8분","","겉만 튀긴 소고기를 돌판에 구워 먹는 집",["o|","q|","q|"],0,"k"],
-["e8","대장금 신사이바시 본점","神戸牛焼肉 大長今 心斎橋本店","고기","택시 6분","코스 7,953엔~","고베규 야끼니꾸 · 2~8명 반개실",["o|","o|","o|"],0,"kc"],
-["e9","규마 도톤보리점","焼肉 牛魔 道頓堀店","고기","택시 8분","5,000~19,999엔","고베규 철판구이 · VIP 룸",["o|","o|","o|"],0,"kc"],
-["e10","키타마츠 신사이바시점","焼肉 きた松 心斎橋店","고기","도보 12분","9,900~16,500엔","고베규·A5 와규 · 완전개실 있음",["o|~05:00","o|~05:00","o|~05:00"],1,"kc"],
-["e11","고베규 와노미야 난바","神戸牛 和ノ宮 なんばオリエンタルホテル","고기","택시 8분","런치 3,800엔 · 디너 12,000엔~","A5 고베규 철판 · 완전개실 · 연중무휴 매장",["q|","q|","q|"],0,"kc"],
-["e12","우시노쿠라 난바점","薩摩 牛の蔵 なんば店 GEMSなんば","고기","택시 8분","","A5 흑모와규 · 전 좌석 개실",["q|","q|","q|"],0,"kc"],
+["e32","모토무라 규카츠 난바점","牛かつもと村 難波店","규카츠","택시 8분","","겉만 튀긴 소고기를 돌판에 구워 먹는 집",["o|12시부터","q|","q|"],0,"k"],
+["e33","모토무라 규카츠 도톤보리점","牛かつもと村 道頓堀店","규카츠","택시 8분","","겉만 튀긴 소고기를 돌판에 구워 먹는 집",["o|12시부터","q|","q|"],0,"k"],
+["e8","대장금 신사이바시 본점","神戸牛焼肉 大長今 心斎橋本店","고기","택시 6분","코스 7,953엔~","고베규 야끼니꾸 · 2~8명 반개실",["o|11:30~","o|","o|"],0,"kc"],
+["e9","규마 도톤보리점","焼肉 牛魔 道頓堀店","고기","택시 8분","5,000~19,999엔","고베규 철판구이 · VIP 룸",["o|~15시, 17시~","o|","o|"],0,"kc"],
+["e10","키타마츠 신사이바시점","焼肉 きた松 心斎橋店","고기","도보 12분","9,900~16,500엔","고베규·A5 와규 · 완전개실 있음",["o|17:00~","o|~05:00","o|~05:00"],1,"kc"],
+["e11","고베규 와노미야 난바","神戸牛 和ノ宮 なんばオリエンタルホテル","고기","택시 8분","런치 3,800엔 · 디너 12,000엔~","A5 고베규 철판 · 완전개실 · 연중무휴 매장",["q|구글 11:30~","q|","q|"],0,"kc"],
+["e12","우시노쿠라 난바점","薩摩 牛の蔵 なんば店 GEMSなんば","고기","택시 8분","","A5 흑모와규 · 전 좌석 개실",["o|16:00~","q|","q|"],0,"kc"],
 ["e19","이치란 도톤보리점 별관","一蘭 道頓堀店別館","라멘","택시 8분","","테이블석이 있어 아이들과 가기 좋음",["o|테이블 08~23시","o|테이블 08~23시","o|테이블 08~23시"],0,"k"],
 ["e18","이치란 신사이바시점","一蘭 心斎橋店","라멘","도보 12분","","1인 카운터 40석 · 테이블 없음",["o|10:00~06:00","o|10:00~06:00","o|10:00~06:00"],1,"k"],
 ["e24","츠루톤탄 소에몬초점","つるとんたん 宗右衛門町店","우동","택시 8분","","큰 그릇 우동, 아이들이 좋아함",["o|11:00~08:00","o|11:00~08:00","o|~06:00"],0,"k"],
-["e25","도톤보리 이마이 본점","道頓堀 今井 本店","우동","택시 8분","","1946년 노포 · 유부우동·오야코동 · 개실",["q|","o|","o|"],0,"k"],
+["e25","도톤보리 이마이 본점","道頓堀 今井 本店","우동","택시 8분","","1946년 노포 · 유부우동·오야코동 · 개실",["x|","o|11:30~","o|"],0,"k"],
 ["e26","우사미테이 마츠바야","うさみ亭マツバヤ","우동","도보 10분","","키츠네 우동 원조 · 일·공휴일 휴무",["x|공휴일","q|","x|일요일"],1,"k"],
 ["e16","하나미치 신사이바시점","うなぎや花道 心斎橋店","장어","도보 10분","5,980엔","장어+와규 히츠마부시 · 16인 좌식",["x|","o|","o|"],1,"k"],
 ["e17","우나후지 신사이바시점","炭焼 うな富士 心斎橋店","장어","도보 10분","5,000~7,999엔","나고야 백명점 · 룸 있음",["x|","x|","o|"],1,"k"],
-["e13","나카쇼 아메리카무라점","うなぎの中庄 アメリカ村店","장어","도보 8분","3,400~4,500엔","겉바삭 직화 장어 · 정기휴무 없음",["q|","q|","q|"],1,"k"],
-["e14","나카쇼 신사이바시점","うなぎの中庄 心斎橋店","장어","택시 6분","","1층이라 유모차·가족 편함 · 정기휴무 없음",["q|","q|","q|"],0,"k"],
-["e15","나카쇼 난바점","うなぎの中庄 難波店","장어","택시 8분","","4인 개실 1개 · 정기휴무 없음",["q|","q|","q|"],0,"k"],
-["e20","치요마츠 고진","かつ丼 千代松豪仁 新町","돈까스","숙소 바로 앞","","두툼한 카츠돈 · 점심만",["q|11~15시","q|11~15시","q|11~15시"],1,"k"],
-["e21","뉴베이브 신사이바시점","ニューベイブ 心斎橋店","돈까스","도보 10분","2,000~3,000엔","백명점 계열 · 저온/고온 튀김 선택",["q|","q|","q|"],1,"k"],
-["e22","뉴베이브 난바점","ニューベイブ 難波店","돈까스","택시 10분","3,000~4,999엔","브랜드 돼지 · 소파석 · 정기휴무 없음",["q|~22시","q|~22시","q|~22시"],0,"k"],
-["e23","돈까스 다이키","とんかつ 大喜 東心斎橋","돈까스","도보 15분","2,000~3,000엔","두툼한 저온 튀김 · 수·일 휴무",["q|","q|","x|일요일"],1,"k"],
+["e13","나카쇼 아메리카무라점","うなぎの中庄 アメリカ村店","장어","도보 8분","3,400~4,500엔","겉바삭 직화 장어 · 정기휴무 없음",["o|~22시","q|","q|"],1,"k"],
+["e14","나카쇼 신사이바시점","うなぎの中庄 心斎橋店","장어","택시 6분","","1층이라 유모차·가족 편함 · 정기휴무 없음",["o|~22시","q|","q|"],0,"k"],
+["e15","나카쇼 난바점","うなぎの中庄 難波店","장어","택시 8분","","4인 개실 1개 · 정기휴무 없음",["o|~22시","o|","o|"],0,"k"],
+["e20","치요마츠 고진","かつ丼 千代松豪仁 新町","돈까스","숙소 바로 앞","","두툼한 카츠돈 · 점심만",["x|","x|","x|1/6 재개"],1,"k"],
+["e21","뉴베이브 신사이바시점","ニューベイブ 心斎橋店","돈까스","도보 10분","2,000~3,000엔","백명점 계열 · 저온/고온 튀김 선택",["x|","x|","x|1/6 재개"],1,"k"],
+["e22","뉴베이브 난바점","ニューベイブ 難波店","돈까스","택시 10분","3,000~4,999엔","브랜드 돼지 · 소파석 · 정기휴무 없음",["x|","x|","x|1/6 재개"],0,"k"],
+["e23","돈까스 다이키","とんかつ 大喜 東心斎橋","돈까스","도보 15분","2,000~3,000엔","두툼한 저온 튀김 · 수·일 휴무",["x|","x|","x|1/6 재개"],1,"k"],
 ["e27","홋쿄쿠세이 본점","北極星 心斎橋本店","오므라이스","도보 10분","","오므라이스 원조 · 일본가옥",["q|작년엔 휴무","q|작년 11:30~","q|작년 11:30~"],1,"k"],
 ["e28","메이지켄","明治軒 心斎橋","오므라이스","도보 12분","","오므라이스+소고기 꼬치튀김 세트",["q|","q|","q|"],1,"k"],
 ["e29","주테이","重亭 難波","오므라이스","택시 8분","","1946년 창업 · 함박스테이크",["q|","q|","q|"],0,"k"],
@@ -130,7 +141,7 @@ const EAT=[
 ["e7","엔도 다이마루 신사이바시","京都祇園 天ぷら 八坂圓堂 大丸心斎橋","덴푸라","도보 10분","10,000~14,999엔","교토 노포 · 본관 10층 (포켓몬센터 바로 위)",["x|","x|","o|"],1,"c"],
 ["e4","덴푸라 안도","天麩羅 安藤 宗右衛門町","덴푸라","택시 8분","22,000엔","타베로그 백명점 · 와규·우니",["q|","q|","q|"],0,"c"],
 ["e5","신사이바시 잇테츠","天ぷら 心斎橋 一哲","덴푸라","도보 12분","10,000~23,000엔","아이는 단품 주문 가능",["q|","q|","q|"],1,"c"],
-["e6","덴푸라 고세이","天ぷら互生 心斎橋 四ツ橋","덴푸라","숙소 바로 앞","11,000엔~","와인 페어링 오마카세",["q|","q|","q|"],1,"c"],
+["e6","덴푸라 고세이","天ぷら互生 心斎橋 四ツ橋","덴푸라","숙소 바로 앞","11,000엔~","와인 페어링 오마카세",["x|","x|","x|1/7 재개"],1,"c"],
 ["e31","카니도라쿠 도톤보리 본점","かに道楽 道頓堀本店","단체","택시 8분","","대게 코스",["o|11~21시","q|","q|"],0,"kc"],
 ["e30","엔프레스 룸","スイスホテル南海大阪 エンプレスルーム","단체","난바","12,800~23,000엔","광둥 중식 · 스위스호텔 10층 · 10명 룸",["o|13:30 자리","q|","q|"],0,"kc"]
 ];
@@ -151,6 +162,43 @@ const REC=[
  ["1/2(토)은 이렇게 추천해요",[["낮","덴노지 동물원 보고 츠텐카쿠까지 한 번에"],["점심","하나미치 장어덮밥이나 이마이 우동"],["저녁","라운드원에서 놀고 츠루톤탄 우동"]]],
  ["1/3(일)은 이렇게 추천해요",[["오전","10시 문 열 때 포켓몬센터 DX. 숙소에서 걸어서 10분"],["점심","바로 위 10층 엔도 덴푸라, 또는 우나후지 장어"],["귀국","공항 가는 시간을 먼저 빼두고 움직이기"]]]
 ];
+const PH={"gyu": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/%E7%89%9B%E3%82%AB%E3%83%84%E4%BA%AC%E9%83%BD%E5%8B%9D%E7%89%9B%E3%81%AE%E5%92%8C%E7%89%9B%E3%82%AB%E3%83%84.jpg/500px-%E7%89%9B%E3%82%AB%E3%83%84%E4%BA%AC%E9%83%BD%E5%8B%9D%E7%89%9B%E3%81%AE%E5%92%8C%E7%89%9B%E3%82%AB%E3%83%84.jpg", "규카츠", "Gourmet police", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:%E7%89%9B%E3%82%AB%E3%83%84%E4%BA%AC%E9%83%BD%E5%8B%9D%E7%89%9B%E3%81%AE%E5%92%8C%E7%89%9B%E3%82%AB%E3%83%84.jpg"], "yaki": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Raw_wagyu_at_Yakiniku_Inoue%2C_Ginza%2C_Tokyo%2C_2024.jpg/500px-Raw_wagyu_at_Yakiniku_Inoue%2C_Ginza%2C_Tokyo%2C_2024.jpg", "야끼니꾸용 와규", "Brianhliou", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Raw_wagyu_at_Yakiniku_Inoue%2C_Ginza%2C_Tokyo%2C_2024.jpg"], "tep": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Kobe_Beef.png/500px-Kobe_Beef.png", "고베규 철판구이", "Dani Chaboya", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Kobe_Beef.png"], "ram": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Ichiran_Ramen_normal_type.jpg/500px-Ichiran_Ramen_normal_type.jpg", "이치란 라멘", "Nissy-KITAQ", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Ichiran_Ramen_normal_type.jpg"], "tsu": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/2009_Tsurutontan_cream_shrimps_udon.jpg/500px-2009_Tsurutontan_cream_shrimps_udon.jpg", "츠루톤탄 크림 우동", "Syced", "CC0", "https://commons.wikimedia.org/wiki/File:2009_Tsurutontan_cream_shrimps_udon.jpg"], "kit": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Kitsune_udon_at_Tenn%C5%8Dji.jpg/500px-Kitsune_udon_at_Tenn%C5%8Dji.jpg", "키츠네 우동", "ノボホショコロトソ", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Kitsune_udon_at_Tenn%C5%8Dji.jpg"], "hit": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Hitsumabushi1.jpg/500px-Hitsumabushi1.jpg", "히츠마부시", "Kanesue", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Hitsumabushi1.jpg"], "una": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Tokyo_Chikuyotei_Unadon01s2100.jpg/500px-Tokyo_Chikuyotei_Unadon01s2100.jpg", "장어덮밥", "663highland", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:Tokyo_Chikuyotei_Unadon01s2100.jpg"], "kdon": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Katsudon_and_miso_soup.jpg/500px-Katsudon_and_miso_soup.jpg", "카츠돈", "Akahito Yamabe", "CC0", "https://commons.wikimedia.org/wiki/File:Katsudon_and_miso_soup.jpg"], "ton": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Tonkatsu_teishoku_of_Katsuraku.jpg/500px-Tonkatsu_teishoku_of_Katsuraku.jpg", "돈까스 정식", "ノボホショコロトソ", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Tonkatsu_teishoku_of_Katsuraku.jpg"], "hok": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Rice_omlet_Hokkyokusei.JPG/500px-Rice_omlet_Hokkyokusei.JPG", "홋쿄쿠세이 오므라이스", "NY066", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Rice_omlet_Hokkyokusei.JPG"], "omu": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Omurice_with_Demi-glace_Sause_in_Osaka%2C_Japan.jpg/500px-Omurice_with_Demi-glace_Sause_in_Osaka%2C_Japan.jpg", "오므라이스", "高砂の浦", "CC0", "https://commons.wikimedia.org/wiki/File:Omurice_with_Demi-glace_Sause_in_Osaka%2C_Japan.jpg"], "ham": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Japanese_style_hamburg_steak_%284735910468%29.jpg/500px-Japanese_style_hamburg_steak_%284735910468%29.jpg", "함박스테이크", "pelican", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Japanese_style_hamburg_steak_%284735910468%29.jpg"], "sus": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Shichifuku_Nigiri_Sushi_at_Tsukiji_Tamasushi%2C_Wing_Takanawa_%2820230802203124%29.jpg/500px-Shichifuku_Nigiri_Sushi_at_Tsukiji_Tamasushi%2C_Wing_Takanawa_%2820230802203124%29.jpg", "초밥", "N509FZ", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Shichifuku_Nigiri_Sushi_at_Tsukiji_Tamasushi%2C_Wing_Takanawa_%2820230802203124%29.jpg"], "tem": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Tempurainjapan-ikebukuro-dec312007.jpg/500px-Tempurainjapan-ikebukuro-dec312007.jpg", "덴푸라", "Nesnad", "CC0", "https://commons.wikimedia.org/wiki/File:Tempurainjapan-ikebukuro-dec312007.jpg"], "kan": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Japanese_Kani-D%C5%8Draku_cuisine_5.JPG/500px-Japanese_Kani-D%C5%8Draku_cuisine_5.JPG", "카니도라쿠 게 요리 모형", "STRONGlk7", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Japanese_Kani-D%C5%8Draku_cuisine_5.JPG"], "dim": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Dim_sum_collection_in_lunch.jpg/500px-Dim_sum_collection_in_lunch.jpg", "딤섬", "Geoffreyrabbit", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Dim_sum_collection_in_lunch.jpg"]};
+// 사진, 구글 별점(2027-01-01), 메모(old=오래된 가격), [메뉴, 일본어, 엔]
+const MENU={
+"e32":["gyu", "4.8 (13,968)", "참마, 명란, 와라비모치 포함 · 같은 체인 신사이바시 지점 가격", [["규카츠 정식 1장", "牛かつ定食", "2,110"], ["규카츠 정식 1.5장", "", "2,810"], ["규카츠 정식 2장", "", "3,290"]]],
+"e33":["gyu", "4.9 (11,221)", "참마, 명란, 와라비모치 포함 · 같은 체인 신사이바시 지점 가격", [["규카츠 정식 1장", "牛かつ定食", "2,110"], ["규카츠 정식 1.5장", "", "2,810"], ["규카츠 정식 2장", "", "3,290"]]],
+"e8":["yaki", "4.6 (190)", "", [["두꺼운 특상 소금우설", "特上厚切り塩タン", "2,310"], ["상갈비", "上カルビ", "1,859"], ["상하라미", "上ハラミ", "1,969"], ["특상 등심", "特上ロース", "3,278"], ["고베규 로스 초밥", "神戸牛寿司", "1,408"], ["소시지", "ウインナー", "638"], ["냉면", "冷麺", "858"]]],
+"e9":["tep", "4.8 (294)", "", [["고베규 등심 100g", "神戸牛サーロイン", "11,600"], ["고베규 안심", "神戸牛ヒレ", "15,300"], ["샤토브리앙", "シャトーブリアン", "20,800"], ["와규 살코기", "和牛赤身", "6,900"], ["새우", "海老", "1,100"], ["갈릭라이스", "ガーリックライス", "1,000"]]],
+"e10":["yaki", "4.8 (1,114)", "", [["고기 모둠 (매/죽/송)", "盛り合わせ 梅・竹・松", "4,950~8,250~"], ["소금우설", "塩タン", "1,408~"], ["갈비", "カルビ", "1,738"], ["로스", "ロース", "1,958"], ["하라미", "ハラミ", "1,628"], ["돌솥비빔밥", "石焼ビビンバ", "1,320~"], ["소시지", "ウインナー", "528"], ["냉면", "冷麺", "935"]]],
+"e11":["tep", "4.9 (2,761)", "디너는 16시부터", [["런치 A5 고베규 살코기 철판 코스", "", "3,800"], ["A5 모둠 코스 (7품)", "", "12,000"], ["푸아그라+살코기 코스", "", "15,000"], ["전복 또는 랍스터 코스", "", "16,000"], ["특선 등심 코스", "", "22,000"], ["갈릭라이스", "ガーリックライス", "1,650"]]],
+"e12":["yaki", "4.8 (666)", "", [["음료 무제한 2시간 코스", "飲み放題付コース", "8,000 / 10,000"], ["품평회 수상우 코스", "", "15,000"]]],
+"e19":["ram", "4.3 (9,750)", "초등 6학년까지 어린이 라멘 무료. 이치란 앱 쿠폰이 있어야 하고 어른이 라멘을 시켜야 해요", [["돈코츠 라멘", "ラーメン", "1,180"], ["면 추가", "替玉", "210"], ["밥", "ごはん", "300"], ["반숙란", "たまご", "160"], ["차슈 추가", "追加チャーシュー", "290"]]],
+"e18":["ram", "4.4 (2,743)", "초등 6학년까지 어린이 라멘 무료. 이치란 앱 쿠폰이 있어야 하고 어른이 라멘을 시켜야 해요", [["돈코츠 라멘", "ラーメン", "1,180"], ["면 추가", "替玉", "210"], ["밥", "ごはん", "300"], ["반숙란", "たまご", "160"], ["차슈 추가", "追加チャーシュー", "290"]]],
+"e24":["tsu", "4.0 (5,083)", "", [["큰 유부 우동", "きつねのおうどん", "830"], ["고기 우동", "肉のおうどん", "1,380"], ["스키야키 우동", "すき焼きのおうどん", "1,830"], ["츠루톤 삼매", "つるとん三昧", "1,980"], ["닭튀김", "唐揚げ", "780"], ["계란말이", "玉子焼き", "780"], ["푸딩", "プリン", "580"]]],
+"e25":["kit", "4.3 (2,787)", "", [["키츠네 우동", "きつねうどん", "930"], ["나베야키 우동", "鍋焼うどん", "1,850"], ["오야코동 (국 포함)", "親子丼", "1,500"], ["우동 전골 1인", "うどん寄せ鍋", "5,500"]]],
+"e26":["kit", "4.2 (886)", "old2024년 글 기준", [["키츠네 우동", "きつねうどん", "600"], ["오지야 우동 (죽 우동)", "おじやうどん", "820"], ["고기 우동", "肉うどん", "700"], ["새우튀김 오지야 우동", "天ぷらおじやうどん", "1,050"]]],
+"e16":["hit", "4.9 (1,462)", "다른 메뉴 가격은 확인하지 못했어요", [["특상 장어+와규 등심 히츠마부시", "ひつまぶし", "5,980"]]],
+"e17":["hit", "4.8 (150)", "본점 공통 메뉴판이라 지점 가격이 다를 수 있어요", [["작은 장어덮밥", "", "3,440"], ["장어덮밥", "うなぎ丼", "4,910"], ["상 장어덮밥", "上うなぎ丼", "5,640"], ["상 히츠마부시", "上ひつまぶし", "5,640"], ["특상 히츠마부시", "特上ひつまぶし", "7,840"], ["장어 계란말이", "う巻き", "1,680"]]],
+"e13":["una", "4.9 (922)", "", [["장어덮밥", "うなぎ丼", "3,400"], ["히츠마부시", "ひつまぶし", "4,500"], ["장어 계란말이", "う巻き", "1,300"]]],
+"e14":["una", "4.6 (2,745)", "아메리카무라점 가격 기준", [["장어덮밥", "うなぎ丼", "3,400"], ["히츠마부시", "ひつまぶし", "4,500"], ["장어 계란말이", "う巻き", "1,300"]]],
+"e15":["una", "4.8 (2,174)", "아메리카무라점 가격 기준", [["장어덮밥", "うなぎ丼", "3,400"], ["히츠마부시", "ひつまぶし", "4,500"], ["장어 계란말이", "う巻き", "1,300"]]],
+"e20":["kdon", "4.8 (944)", "카츠돈은 국 포함", [["카츠돈", "かつ丼", "1,500"], ["상 카츠돈", "上かつ丼", "2,000"], ["특상 카츠돈", "特上かつ丼", "3,500"]]],
+"e21":["ton", "4.5 (121)", "난바점 가격 기준", [["로스 돈까스", "ロース", "2,800"], ["상로스 돈까스", "上ロース", "3,200"], ["안심 돈까스", "ヒレ", "2,800"], ["로스+안심 모둠", "盛り合わせ", "3,500"], ["새우튀김", "海老フライ", "600"], ["멘치카츠", "メンチカツ", "400"]]],
+"e22":["ton", "4.7 (2,097)", "", [["로스 돈까스", "ロース", "2,800"], ["상로스 돈까스", "上ロース", "3,200"], ["안심 돈까스", "ヒレ", "2,800"], ["로스+안심 모둠", "盛り合わせ", "3,500"], ["새우튀김", "海老フライ", "600"], ["멘치카츠", "メンチカツ", "400"]]],
+"e23":["ton", "4.5 (1,503)", "old2022년 방문 후기 기준", [["특선 로스 두껍게", "特選ロース厚切り", "2,340"], ["한입 안심 추가", "一口ヘレ", "320"]]],
+"e27":["hok", "4.2 (5,945)", "old예전 안내 기준", [["치킨 오므라이스", "チキンオムライス", "920"], ["세트 추가", "セット", "+600"], ["닭튀김", "唐揚げ", "670"]]],
+"e28":["omu", "4.2 (2,479)", "old2023년 기준", [["오므라이스+꼬치튀김 3개", "オムライスセット", "1,130"]]],
+"e29":["ham", "4.2 (1,310)", "old2019년 후기 기준", [["함박스테이크", "ハンバーグ", "1,180"], ["오므라이스", "オムライス", "820"], ["포크찹", "ポークチャップ", "1,280"], ["새우튀김", "海老フライ", "1,380"]]],
+"e3":["sus", "", "", [["오마카세 18품", "おまかせ", "9,900"], ["오마카세 19품", "", "13,000"], ["오마카세 23품", "", "15,000"]]],
+"e1":["sus", "5.0 (11)", "참치, 보리새우, 눈볼대 등", [["오마카세 약 15품", "おまかせ", "22,000"], ["오마카세 약 18품", "", "27,500"]]],
+"e2":["sus", "4.7 (119)", "말고기 초밥, 참치, 우니 등 그날 재료로", [["오마카세", "おまかせ", "22,000"], ["숏코스 (20:30부터)", "", "12,000"]]],
+"e7":["tem", "4.5 (164)", "", [["덴푸라 코스 카츠라가와", "桂川", "7,500"], ["코스 햐쿠후쿠", "百福", "6,000~"], ["평일 점심 하나에미", "花笑", "4,000"]]],
+"e4":["tem", "4.9 (89)", "봉사료 10% · 조개, 새우 같은 갑각류 알레르기는 대응이 안 돼요", [["오마카세 한 가지", "おまかせ", "22,000"]]],
+"e5":["tem", "4.3 (75)", "코스 이름별 가격은 확인하지 못했어요", [["A5 와규 · 우니 · 보리새우 덴푸라", "", "10,000~23,000"]]],
+"e6":["tem", "4.8 (82)", "", [["오마카세 14~15품", "おまかせ", "11,000"], ["와인 페어링 포함", "", "18,700"]]],
+"e31":["kan", "4.2 (5,391)", "", [["어린이 게 세트", "お子様セット", "2,200"], ["활게구이 코스", "活かに会席", "13,200"], ["활게회 코스", "", "16,500"], ["게 샤브", "かにしゃぶ", "8,800"], ["게 굵은김밥", "かに太巻き", "1,760"]]],
+"e30":["dim", "4.0 (240)", "새해 코스 내용은 확인하지 못했어요. 평소 게살 수프, 생선찜, 흑후추 소고기, 해물 볶음면, 망고푸딩이 나와요", [["새해 코스", "", "12,800~23,000"]]]
+};
 const ALL=[...EAT,...PLAY],BY=Object.fromEntries(ALL.map(r=>[r[0],r]));
 const $=i=>document.getElementById(i);
 const now=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
@@ -161,10 +209,13 @@ if(shared){const ids=shared.split(".").filter(i=>BY[i]);if(ids.length){picks=new
 const keep=()=>{try{localStorage.setItem("osaka_picks",JSON.stringify([...picks]))}catch(e){}};
 const toast=t=>{$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").classList.remove("on"),1700)};
 const sp=s=>s.split("|"),rank=r=>"oqx".indexOf(r[7][day][0]);
-const row=r=>{const [s,h]=sp(r[7][day]),on=picks.has(r[0]),op=open===r[0];
- return `<div class="row ${s==="x"?"shut":""}"><button class="main" data-open="${r[0]}" aria-expanded="${op}"><span class="nm">${r[1]}</span><span class="ds">${r[6]}</span><span class="mt">${[r[4],r[5]].filter(Boolean).join(" · ")}</span></button>
+const img=k=>`<img src="${PH[k][0]}" alt="${PH[k][1]}" loading="lazy" onerror="this.remove()">`;
+const menu=m=>{const P=PH[m[0]],old=m[2].startsWith("old"),n=old?m[2].slice(3)+" 가격이라 올랐을 수 있어요":m[2];
+ return `<figure>${img(m[0])}<figcaption>${P[1]} 예시 사진이에요. 이 가게 사진은 아래 구글지도에서 보세요<br><a href="${P[4]}" target="_blank" rel="noopener">사진 ${P[2]} · ${P[3]}</a></figcaption></figure><div class="mn"><h4>메뉴</h4>${m[3].map(x=>`<div><span>${x[0]}${x[1]?`<small lang="ja">${x[1]}</small>`:""}</span><b>${x[2]}엔</b></div>`).join("")}${n?`<p class="${old?"old":""}">${n}</p>`:""}</div>`};
+const row=r=>{const m=MENU[r[0]],[s,h]=sp(r[7][day]),on=picks.has(r[0]),op=open===r[0];
+ return `<div class="row ${s==="x"?"shut":""} ${m?"ph":""}">${m?`<button class="th" data-open="${r[0]}" tabindex="-1" aria-hidden="true">${img(m[0])}</button>`:""}<button class="main" data-open="${r[0]}" aria-expanded="${op}"><span class="nm">${r[1]}</span><span class="ds">${r[6]}</span><span class="mt">${[r[4],r[5]].filter(Boolean).join(" · ")}</span>${m?`<span class="pv">${m[3].slice(0,2).map(x=>x[0]+" "+x[2]+"엔").join(", ")}</span>`:""}${m&&m[1]?`<span class="gs">구글 ★${m[1]}</span>`:""}</button>
  <span class="st ${s}">${ST[s]}${h?`<small>${h}</small>`:""}</span><button class="ht ${on?"on":""}" data-pick="${r[0]}" aria-pressed="${on}" aria-label="${r[1]} 고르기">${on?"♥":"♡"}</button>
- ${op?`<div class="more"><div class="d3">${r[7].map((v,i)=>{const [a,b]=sp(v);return `<div class="${a}"><b>${DAYS[i][0]} ${DAYS[i][1]}</b>${ST[a]}${b?"<br>"+b:""}</div>`}).join("")}</div><a class="btn nav" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r[2])}">구글지도에서 보기</a></div>`:""}</div>`};
+ ${op?`<div class="more">${m?menu(m):""}<div class="d3">${r[7].map((v,i)=>{const [a,b]=sp(v);return `<div class="${a}"><b>${DAYS[i][0]} ${DAYS[i][1]}</b>${ST[a]}${b?"<br>"+b:""}</div>`}).join("")}</div><a class="btn nav" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r[2])}">${m?"구글지도에서 가게 사진·메뉴판 보기":"구글지도에서 보기"}</a></div>`:""}</div>`};
 const list=a=>a.length?`<div class="tbl">${[...a].sort((x,y)=>rank(x)-rank(y)).map(row).join("")}</div>`:`<div class="empty">조건에 맞는 곳이 없어요</div>`;
 const CE=["전체","문 여는 곳","걸어서","아이들","어른 고급","규카츠","고기","장어","라멘","우동","돈까스","오므라이스","스시","덴푸라","단체"],CP=["전체","문 여는 곳","포켓몬","실내","야외"];
 const fit=r=>cat==="전체"||(cat==="문 여는 곳"?r[7][day][0]==="o":cat==="걸어서"?r[8]:cat==="아이들"?r[9].includes("k"):cat==="어른 고급"?r[9].includes("c"):r[3]===cat);
@@ -177,7 +228,7 @@ function draw(){
  const sx=document.querySelector(".chips")?.scrollLeft||0;let h="";
  if(tab==="eat"||tab==="play"){const [t,l]=REC[day];
   h=`<div class="rec"><h3>${day===0&&now!=="2027-01-01"?"1/1(금)은 이렇게 추천해요":t}</h3><ol>${l.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ol></div>`;
-  h+=tab==="eat"?`<h2>🍽 식당</h2><p class="hint">누르면 3일 영업 여부와 지도가 나와요</p>${chips(CE)}${list(EAT.filter(fit))}`:`<h2>🎡 아이들 갈 곳</h2><p class="hint">포켓몬센터 두 곳은 1/3(일)에만 열어요</p>${chips(CP)}${list(PLAY.filter(fit))}`}
+  h+=tab==="eat"?`<h2>🍽 식당</h2><p class="hint">누르면 메뉴와 가격, 3일 영업 여부가 나와요</p>${chips(CE)}${list(EAT.filter(fit))}`:`<h2>🎡 아이들 갈 곳</h2><p class="hint">포켓몬센터 두 곳은 1/3(일)에만 열어요</p>${chips(CP)}${list(PLAY.filter(fit))}`}
  else if(tab==="pick"){const a=ALL.filter(r=>picks.has(r[0]));
   h=`<h2>♥ 고른 곳</h2><p class="hint">보내기를 누르면 고른 곳이 담긴 링크가 공유돼요</p>`+(a.length?list(a)+`<button class="btn sh" id="share">고른 곳 보내기</button><button class="btn ln" id="clear">모두 비우기</button>`:`<div class="empty">아직 고른 곳이 없어요<br>식당이나 아이들 탭에서 하트를 눌러주세요</div>`)}
  else h=`<p class="hint" style="margin-top:18px">확인 = 연말연시 영업을 아직 확인하지 못한 곳</p>`+matrix("🎡 아이들 갈 곳",PLAY)+matrix("🍽 식당",EAT);
