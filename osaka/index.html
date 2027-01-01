@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>오사카 뭐 먹고 어디 갈까</title>
+<meta name="description" content="1/1~1/3 문 여는 곳만 쏙쏙 · 식당 31곳 · 아이들 놀거리 10곳">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ks-trip2027.netlify.app/osaka/">
+<meta property="og:title" content="오사카 뭐 먹고 어디 갈까 🐙">
+<meta property="og:description" content="1/1~1/3 날짜별 영업 여부 · 식당 31곳 · 아이들 놀거리 10곳">
+<meta property="og:image" content="https://ks-trip2027.netlify.app/osaka/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f1d1b;--muted:#6f6b67;--line:#e9e6e2;--sun:#cf5626;--soft:#fdeee4;--navy:#24457f;--cream:#fff8f3;
+--ok:#1a7347;--okb:#e0f3e8;--no:#8a8480;--nob:#efedeb;--q:#935500;--qb:#fcf0d9;
+--display:"Oswald","Noto Sans KR",sans-serif;--body:"Noto Sans KR",system-ui,-apple-system,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:#fff;color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;padding-bottom:calc(92px + env(safe-area-inset-bottom));word-break:keep-all}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+button:focus-visible,a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.hero{background:var(--cream);padding:24px 0 20px}
+.eyebrow{font-family:var(--display);letter-spacing:.16em;font-size:13px;color:var(--sun);font-weight:600}
+h1{font-size:28px;line-height:1.25;margin:4px 0 6px;font-weight:900}
+.sub{color:var(--muted);margin:0;font-size:14px}
+.days{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:10px 0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{border:1px solid var(--line);border-radius:12px;padding:7px 4px;font-weight:700;line-height:1.3;min-height:52px}
+.seg b{display:block;font-size:17px;font-weight:900}
+.seg span{font-size:12px;color:var(--muted)}
+.seg .on{background:var(--ink);border-color:var(--ink);color:#fff}.seg .on span{color:#fff}
+h2{font-size:20px;font-weight:900;margin:22px 0 4px}
+.hint{font-size:13px;color:var(--muted);margin:0 0 10px}
+.rec{background:var(--cream);border:1px solid #f5e0d1;border-radius:14px;padding:14px 16px;margin-top:16px}
+.rec h3{margin:0 0 8px;font-size:16px;font-weight:900}
+.rec ol{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px}
+.rec li{display:grid;grid-template-columns:46px 1fr;gap:8px}
+.rec li>b{color:var(--sun)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:4px 16px 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;min-height:40px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
+.chips .on{background:var(--sun);border-color:var(--sun);color:#fff}
+.tbl{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:1fr 78px 48px;align-items:center;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row.shut .nm{color:var(--no)}
+.main{text-align:left;padding:12px 6px 12px 14px;min-width:0}
+.nm{display:block;font-size:15.5px;font-weight:900;line-height:1.35}
+.ds{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.mt{display:block;font-size:13px;margin-top:3px;font-weight:700;color:var(--navy)}
+.st{justify-self:center;text-align:center;border-radius:9px;font-size:13px;font-weight:900;padding:5px 4px;width:72px;line-height:1.25}
+.o{background:var(--okb);color:var(--ok)}.x{background:var(--nob);color:var(--no)}.q{background:var(--qb);color:var(--q)}
+.st small{display:block;font-size:11px;font-weight:700}
+.ht{width:48px;height:100%;min-height:56px;font-size:23px;color:#b9b2ab;line-height:1}
+.ht.on{color:var(--sun)}
+.more{grid-column:1/-1;background:#faf9f8;border-top:1px dashed var(--line);padding:12px 14px;display:grid;gap:10px;font-size:13.5px}
+.d3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.d3 div{border-radius:9px;padding:7px 4px;text-align:center;font-size:12.5px;font-weight:700;line-height:1.35}
+.d3 b{display:block;font-size:12px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;font-weight:900;text-decoration:none;font-size:15px;width:100%}
+.btn.nav{background:var(--navy);color:#fff}.btn.sh{background:var(--sun);color:#fff;margin-top:14px}
+.btn.ln{border:1px solid var(--line);margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+table th{font-size:13px;padding:9px 2px;background:#f7f5f3;text-align:center}
+table th:first-child,table td:first-child{text-align:left;padding-left:12px}
+table td{border-top:1px solid var(--line);padding:8px 3px;text-align:center}
+table td:first-child{font-weight:700;line-height:1.35}
+table .cat td{background:var(--soft);color:#a53f14;font-weight:900}
+table i{font-style:normal;display:inline-block;min-width:44px;border-radius:7px;padding:3px 0;font-size:12.5px;font-weight:900}
+col.d{width:56px}
+.empty{text-align:center;color:var(--muted);padding:34px 16px;border:1px dashed #d8d3cd;border-radius:14px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:11;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:0}
+nav button{padding:8px 0 7px;font-size:12.5px;font-weight:700;color:var(--muted);border-top:3px solid transparent}
+nav .on{color:var(--ink);border-color:var(--sun)}
+nav span{display:block;font-size:22px;line-height:1.2}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;white-space:nowrap}
+#toast.on{opacity:1}
+footer{font-size:12.5px;color:var(--muted);padding:22px 0}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">OSAKA · 2027.1.1 – 1.3</div>
+  <h1>오사카 뭐 먹고 어디 갈까 🐙</h1>
+  <p class="sub">날짜를 누르면 그날 문 여는 곳부터 보여요. 마음에 들면 하트를 누르세요</p>
+</div></header>
+<div class="days"><div class="wrap seg" id="seg"></div></div>
+<main class="wrap" id="main"></main>
+<footer class="wrap">거리는 숙소 기준이에요. 연말연시라 영업시간이 갑자기 바뀔 수 있으니 “확인 필요”는 출발 전에 지도에서 전화번호를 눌러 확인하세요.</footer>
+<nav aria-label="메뉴"><div class="wrap" id="nav"></div></nav>
+<div id="toast" role="status"></div>
+<script>
+const DAYS=[["1/1","금"],["1/2","토"],["1/3","일"]];
+const ST={o:"영업",x:"휴무",q:"확인 필요"};
+// id, 이름, 검색어, 분류, 거리, 가격, 특징, [1/1,1/2,1/3] "상태|시간", 도보여부, 대상(k=아이, c=어른 고급)
+const EAT=[
+["e8","대장금 신사이바시 본점","神戸牛焼肉 大長今 心斎橋本店","고기","택시 6분","코스 7,953엔~","고베규 야끼니꾸 · 2~8명 반개실",["o|","o|","o|"],0,"kc"],
+["e9","규마 도톤보리점","焼肉 牛魔 道頓堀店","고기","택시 8분","5,000~19,999엔","고베규 철판구이 · VIP 룸",["o|","o|","o|"],0,"kc"],
+["e10","키타마츠 신사이바시점","焼肉 きた松 心斎橋店","고기","도보 12분","9,900~16,500엔","고베규·A5 와규 · 완전개실 있음",["o|~05:00","o|~05:00","o|~05:00"],1,"kc"],
+["e11","고베규 와노미야 난바","神戸牛 和ノ宮 なんばオリエンタルホテル","고기","택시 8분","런치 3,800엔 · 디너 12,000엔~","A5 고베규 철판 · 완전개실 · 연중무휴 매장",["q|","q|","q|"],0,"kc"],
+["e12","우시노쿠라 난바점","薩摩 牛の蔵 なんば店 GEMSなんば","고기","택시 8분","","A5 흑모와규 · 전 좌석 개실",["q|","q|","q|"],0,"kc"],
+["e19","이치란 도톤보리점 별관","一蘭 道頓堀店別館","라멘","택시 8분","","테이블석이 있어 아이들과 가기 좋음",["o|테이블 08~23시","o|테이블 08~23시","o|테이블 08~23시"],0,"k"],
+["e18","이치란 신사이바시점","一蘭 心斎橋店","라멘","도보 12분","","1인 카운터 40석 · 테이블 없음",["o|10:00~06:00","o|10:00~06:00","o|10:00~06:00"],1,"k"],
+["e24","츠루톤탄 소에몬초점","つるとんたん 宗右衛門町店","우동","택시 8분","","큰 그릇 우동, 아이들이 좋아함",["o|11:00~08:00","o|11:00~08:00","o|~06:00"],0,"k"],
+["e25","도톤보리 이마이 본점","道頓堀 今井 本店","우동","택시 8분","","1946년 노포 · 유부우동·오야코동 · 개실",["q|","o|","o|"],0,"k"],
+["e26","우사미테이 마츠바야","うさみ亭マツバヤ","우동","도보 10분","","키츠네 우동 원조 · 일·공휴일 휴무",["x|공휴일","q|","x|일요일"],1,"k"],
+["e16","하나미치 신사이바시점","うなぎや花道 心斎橋店","장어","도보 10분","5,980엔","장어+와규 히츠마부시 · 16인 좌식",["x|","o|","o|"],1,"k"],
+["e17","우나후지 신사이바시점","炭焼 うな富士 心斎橋店","장어","도보 10분","5,000~7,999엔","나고야 백명점 · 룸 있음",["x|","x|","o|"],1,"k"],
+["e13","나카쇼 아메리카무라점","うなぎの中庄 アメリカ村店","장어","도보 8분","3,400~4,500엔","겉바삭 직화 장어 · 정기휴무 없음",["q|","q|","q|"],1,"k"],
+["e14","나카쇼 신사이바시점","うなぎの中庄 心斎橋店","장어","택시 6분","","1층이라 유모차·가족 편함 · 정기휴무 없음",["q|","q|","q|"],0,"k"],
+["e15","나카쇼 난바점","うなぎの中庄 難波店","장어","택시 8분","","4인 개실 1개 · 정기휴무 없음",["q|","q|","q|"],0,"k"],
+["e20","치요마츠 고진","かつ丼 千代松豪仁 新町","돈까스","숙소 바로 앞","","두툼한 카츠돈 · 점심만",["q|11~15시","q|11~15시","q|11~15시"],1,"k"],
+["e21","뉴베이브 신사이바시점","ニューベイブ 心斎橋店","돈까스","도보 10분","2,000~3,000엔","백명점 계열 · 저온/고온 튀김 선택",["q|","q|","q|"],1,"k"],
+["e22","뉴베이브 난바점","ニューベイブ 難波店","돈까스","택시 10분","3,000~4,999엔","브랜드 돼지 · 소파석 · 정기휴무 없음",["q|~22시","q|~22시","q|~22시"],0,"k"],
+["e23","돈까스 다이키","とんかつ 大喜 東心斎橋","돈까스","도보 15분","2,000~3,000엔","두툼한 저온 튀김 · 수·일 휴무",["q|","q|","x|일요일"],1,"k"],
+["e27","홋쿄쿠세이 본점","北極星 心斎橋本店","오므라이스","도보 10분","","오므라이스 원조 · 일본가옥",["q|작년엔 휴무","q|작년 11:30~","q|작년 11:30~"],1,"k"],
+["e28","메이지켄","明治軒 心斎橋","오므라이스","도보 12분","","오므라이스+소고기 꼬치튀김 세트",["q|","q|","q|"],1,"k"],
+["e29","주테이","重亭 難波","오므라이스","택시 8분","","1946년 창업 · 함박스테이크",["q|","q|","q|"],0,"k"],
+["e3","우메다 스시 미야카와","梅田 鮨 みやかわ","스시","택시 15분","9,900~15,000엔","10~20인 개별 룸 · 봉사료 10% · 예약 필수",["o|14:00 자리","o|13:30·21:00","q|"],0,"c"],
+["e1","스시 타이수케","寿司たいすけ 西心斎橋","스시","도보 10분","22,000~27,500엔","카운터 6석 · 일·월 휴무",["q|","q|","x|일요일"],1,"c"],
+["e2","스시 츠츠미","すし堤 東心斎橋","스시","택시 6분","22,000엔","숙성 스시 7석 · 20:30 이후 숏코스 12,000엔",["q|","q|","q|"],0,"c"],
+["e7","엔도 다이마루 신사이바시","京都祇園 天ぷら 八坂圓堂 大丸心斎橋","덴푸라","도보 10분","10,000~14,999엔","교토 노포 · 본관 10층 (포켓몬센터 바로 위)",["x|","x|","o|"],1,"c"],
+["e4","덴푸라 안도","天麩羅 安藤 宗右衛門町","덴푸라","택시 8분","22,000엔","타베로그 백명점 · 와규·우니",["q|","q|","q|"],0,"c"],
+["e5","신사이바시 잇테츠","天ぷら 心斎橋 一哲","덴푸라","도보 12분","10,000~23,000엔","아이는 단품 주문 가능",["q|","q|","q|"],1,"c"],
+["e6","덴푸라 고세이","天ぷら互生 心斎橋 四ツ橋","덴푸라","숙소 바로 앞","11,000엔~","와인 페어링 오마카세",["q|","q|","q|"],1,"c"],
+["e31","카니도라쿠 도톤보리 본점","かに道楽 道頓堀本店","단체","택시 8분","","대게 코스",["o|11~21시","q|","q|"],0,"kc"],
+["e30","엔프레스 룸","スイスホテル南海大阪 エンプレスルーム","단체","난바","12,800~23,000엔","광둥 중식 · 스위스호텔 10층 · 10명 룸",["o|13:30 자리","q|","q|"],0,"kc"]
+];
+const PLAY=[
+["p1","포켓몬센터 DX · 포켓몬 카페","ポケモンセンターオーサカDX 大丸心斎橋","포켓몬","도보 10분","","다이마루 본관 9층 · 굿즈샵은 그냥 입장, 카페는 웹 예약",["x|","x|","o|10~20시"],1,"k"],
+["p2","포켓몬센터 오사카 (우메다)","ポケモンセンターオーサカ 梅田","포켓몬","택시 15분","","루쿠아 사우스 13층",["x|","x|","o|10~20시"],0,"k"],
+["p3","링크스 우메다 · 요도바시","ヨドバシカメラ マルチメディア梅田","포켓몬","우메다","","포켓몬센터 쉬는 날 굿즈·카드 사러",["o|10~20시","o|10~20시","o|"],0,"k"],
+["p4","가이유칸 수족관","海遊館","실내","오사카코역","","고래상어 · 입장은 저녁 7시까지",["o|09~20시","o|08:30~20시","o|08:30~20시"],0,"k"],
+["p5","레고랜드 디스커버리 센터","レゴランド・ディスカバリー・センター大阪","실내","가이유칸 옆","","3~10세 · 날짜 지정 예약 필수 · 어른과 함께 입장",["q|예약 확인","q|예약 확인","q|예약 확인"],0,"k"],
+["p6","라운드원 센니치마에점","ラウンドワンスタジアム 千日前店","실내","택시 8분","","스포차 · 인형뽑기 · 볼링",["o|24시간","o|24시간","o|24시간"],0,"k"],
+["p8","키즈플라자 오사카","キッズプラザ大阪","실내","오기마치역","어른 1,500엔 · 초등 800엔","체험형 어린이 박물관 · 입장은 16:15까지",["x|","x|","o|09:30~17시"],0,"k"],
+["p7","덴노지 동물원","天王寺動物園","야외","덴노지","어른 800엔 · 초등 200엔","입장은 16시까지 · 매일 선착순 1,000명 엽서",["o|09:30~17시","o|09:30~17시","o|09:30~17시"],0,"k"],
+["p10","츠텐카쿠 전망대","通天閣","야외","동물원 근처","어른 1,800엔 · 어린이 900엔","연초 특별요금 (1/3까지)",["o|10~20시","o|","o|"],0,"k"],
+["p9","유니버설 스튜디오","ユニバーサル・スタジオ・ジャパン","야외","종일 코스","","많이 붐빔 · 익스프레스 매진 확인",["o|","o|","o|"],0,"k"]
+];
+const REC=[
+ ["오늘은 이렇게 추천해요",[["낮","가이유칸 수족관. 바로 옆 레고랜드는 예약이 되면 같이"],["간식","포켓몬은 센터가 쉬는 날이라 링크스 우메다 요도바시로"],["저녁","대장금이나 규마. 어른은 고베규, 아이들도 잘 먹는 메뉴"]]],
+ ["1/2(토)은 이렇게 추천해요",[["낮","덴노지 동물원 보고 츠텐카쿠까지 한 번에"],["점심","하나미치 장어덮밥이나 이마이 우동"],["저녁","라운드원에서 놀고 츠루톤탄 우동"]]],
+ ["1/3(일)은 이렇게 추천해요",[["오전","10시 문 열 때 포켓몬센터 DX. 숙소에서 걸어서 10분"],["점심","바로 위 10층 엔도 덴푸라, 또는 우나후지 장어"],["귀국","공항 가는 시간을 먼저 빼두고 움직이기"]]]
+];
+const ALL=[...EAT,...PLAY],BY=Object.fromEntries(ALL.map(r=>[r[0],r]));
+const $=i=>document.getElementById(i);
+const now=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+let day=now>="2027-01-03"?2:now==="2027-01-02"?1:0,tab="eat",cat="전체",open=null,picks=new Set();
+try{picks=new Set(JSON.parse(localStorage.getItem("osaka_picks")||"[]").filter(i=>BY[i]))}catch(e){}
+const shared=new URLSearchParams(location.search).get("pick");
+if(shared){const ids=shared.split(".").filter(i=>BY[i]);if(ids.length){picks=new Set([...picks,...ids]);tab="pick"}}
+const keep=()=>{try{localStorage.setItem("osaka_picks",JSON.stringify([...picks]))}catch(e){}};
+const toast=t=>{$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").classList.remove("on"),1700)};
+const sp=s=>s.split("|"),rank=r=>"oqx".indexOf(r[7][day][0]);
+const row=r=>{const [s,h]=sp(r[7][day]),on=picks.has(r[0]),op=open===r[0];
+ return `<div class="row ${s==="x"?"shut":""}"><button class="main" data-open="${r[0]}" aria-expanded="${op}"><span class="nm">${r[1]}</span><span class="ds">${r[6]}</span><span class="mt">${[r[4],r[5]].filter(Boolean).join(" · ")}</span></button>
+ <span class="st ${s}">${ST[s]}${h?`<small>${h}</small>`:""}</span><button class="ht ${on?"on":""}" data-pick="${r[0]}" aria-pressed="${on}" aria-label="${r[1]} 고르기">${on?"♥":"♡"}</button>
+ ${op?`<div class="more"><div class="d3">${r[7].map((v,i)=>{const [a,b]=sp(v);return `<div class="${a}"><b>${DAYS[i][0]} ${DAYS[i][1]}</b>${ST[a]}${b?"<br>"+b:""}</div>`}).join("")}</div><a class="btn nav" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r[2])}">구글지도에서 보기</a></div>`:""}</div>`};
+const list=a=>a.length?`<div class="tbl">${[...a].sort((x,y)=>rank(x)-rank(y)).map(row).join("")}</div>`:`<div class="empty">조건에 맞는 곳이 없어요</div>`;
+const CE=["전체","문 여는 곳","걸어서","아이들","어른 고급","고기","장어","라멘","우동","돈까스","오므라이스","스시","덴푸라","단체"],CP=["전체","문 여는 곳","포켓몬","실내","야외"];
+const fit=r=>cat==="전체"||(cat==="문 여는 곳"?r[7][day][0]==="o":cat==="걸어서"?r[8]:cat==="아이들"?r[9].includes("k"):cat==="어른 고급"?r[9].includes("c"):r[3]===cat);
+const chips=c=>`<div class="chips">${c.map(x=>`<button class="${x===cat?"on":""}" data-cat="${x}">${x}</button>`).join("")}</div>`;
+function matrix(t,a){let g="",o=`<h2>${t}</h2><div class="tbl"><table><colgroup><col><col class="d"><col class="d"><col class="d"></colgroup><thead><tr><th>이름</th>${DAYS.map(d=>`<th>${d[0]}</th>`).join("")}</tr></thead><tbody>`;
+ for(const r of a){if(r[3]!==g){g=r[3];o+=`<tr class="cat"><td colspan="4">${g}</td></tr>`}o+=`<tr><td>${r[1]}</td>${r[7].map(v=>`<td><i class="${v[0]}">${{o:"영업",x:"휴무",q:"확인"}[v[0]]}</i></td>`).join("")}</tr>`}return o+"</tbody></table></div>"}
+function draw(){
+ $("seg").innerHTML=DAYS.map((d,i)=>`<button class="${i===day?"on":""}" data-day="${i}" aria-pressed="${i===day}"><b>${d[0]} ${d[1]}</b><span>${EAT.concat(PLAY).filter(r=>r[7][i][0]==="o").length}곳 영업</span></button>`).join("");
+ $("nav").innerHTML=[["eat","🍽","식당"],["play","🎡","아이들"],["pick","♥",`고른 곳 ${picks.size||""}`],["all","📋","한눈표"]].map(n=>`<button class="${tab===n[0]?"on":""}" data-tab="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`).join("");
+ const sx=document.querySelector(".chips")?.scrollLeft||0;let h="";
+ if(tab==="eat"||tab==="play"){const [t,l]=REC[day];
+  h=`<div class="rec"><h3>${day===0&&now!=="2027-01-01"?"1/1(금)은 이렇게 추천해요":t}</h3><ol>${l.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ol></div>`;
+  h+=tab==="eat"?`<h2>🍽 식당</h2><p class="hint">누르면 3일 영업 여부와 지도가 나와요</p>${chips(CE)}${list(EAT.filter(fit))}`:`<h2>🎡 아이들 갈 곳</h2><p class="hint">포켓몬센터 두 곳은 1/3(일)에만 열어요</p>${chips(CP)}${list(PLAY.filter(fit))}`}
+ else if(tab==="pick"){const a=ALL.filter(r=>picks.has(r[0]));
+  h=`<h2>♥ 고른 곳</h2><p class="hint">보내기를 누르면 고른 곳이 담긴 링크가 공유돼요</p>`+(a.length?list(a)+`<button class="btn sh" id="share">고른 곳 보내기</button><button class="btn ln" id="clear">모두 비우기</button>`:`<div class="empty">아직 고른 곳이 없어요<br>식당이나 아이들 탭에서 하트를 눌러주세요</div>`)}
+ else h=`<p class="hint" style="margin-top:18px">확인 = 연말연시 영업을 아직 확인하지 못한 곳</p>`+matrix("🎡 아이들 갈 곳",PLAY)+matrix("🍽 식당",EAT);
+ $("main").innerHTML=h;const c=document.querySelector(".chips");if(c)c.scrollLeft=sx;
+}
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.day){day=+d.day;draw()}
+ else if(d.tab){tab=d.tab;cat="전체";open=null;draw();scrollTo(0,0)}
+ else if(d.cat){cat=d.cat;draw()}
+ else if(d.open){open=open===d.open?null:d.open;draw()}
+ else if(d.pick){picks.has(d.pick)?picks.delete(d.pick):picks.add(d.pick);keep();draw();toast(picks.has(d.pick)?"고른 곳에 담았어요":"뺐어요")}
+ else if(b.id==="clear"){picks.clear();keep();draw()}
+ else if(b.id==="share"){const url=location.origin+location.pathname+"?pick="+[...picks].join("."),text="오사카 여기 어때?\n"+ALL.filter(r=>picks.has(r[0])).map(r=>"- "+r[1]).join("\n");
+  if(navigator.share){try{await navigator.share({text,url});return}catch(x){if(x.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(text+"\n"+url);toast("복사했어요. 카톡에 붙여넣으세요")}catch(x){toast("복사가 안 됐어요. 주소창 링크를 보내주세요")}}
+});
+draw();
+</script>
+</body>
+</html>
